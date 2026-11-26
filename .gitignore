@@ -1,0 +1,8 @@
+node_modules/
+dist/
+bin/
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+.DS_Store
+design-qa-*.png

@@ -1,0 +1,105 @@
+version: 1
+active_mode: local-ai
+
+host:
+  id: workstation
+  name: Workstation
+
+imports:
+  homepage:
+    services: ./homepage/services.yaml
+    icons: ./homepage/icons
+
+services:
+  caddy:
+    order: 1
+    homepage: Local AI/Caddy
+    runtime:
+      kind: static
+      status: nominal
+    memory: 46 MB
+    uptime: 5d 14h 07m
+    actions:
+      start: { command: [true] }
+      stop: { command: [true], confirmation: required }
+      restart: { command: [true] }
+
+  open-webui:
+    order: 2
+    homepage: Local AI/Open WebUI
+    runtime:
+      kind: static
+      status: nominal
+    memory: 512 MB
+    uptime: 2d 14h 37m
+    consumers: Token Atlas
+    depends_on: [caddy, ollama]
+    actions:
+      start: { command: [true] }
+      stop: { command: [true], confirmation: required }
+      restart: { command: [true] }
+
+  ollama:
+    order: 3
+    homepage: Local AI/Ollama
+    runtime:
+      kind: static
+      status: nominal
+    memory: 2.1 GB
+    uptime: 2d 15h 02m
+    consumers: Open WebUI
+    actions:
+      start: { command: [true] }
+      stop: { command: [true], confirmation: required }
+      restart: { command: [true] }
+
+  token-atlas:
+    order: 4
+    homepage: Local AI/Token Atlas
+    runtime:
+      kind: static
+      status: nominal
+    memory: 128 MB
+    uptime: 11d 08h 43m
+    consumers: Open WebUI
+    actions:
+      start: { command: [true] }
+      stop: { command: [true], confirmation: required }
+      restart: { command: [true] }
+
+stacks:
+  core:
+    order: 1
+    name: Core
+    description: Essentials
+    services: [caddy]
+    resource: 540 MB
+  local-ai:
+    order: 2
+    name: Local AI
+    description: AI tools running locally
+    services: [caddy, open-webui, ollama, token-atlas]
+    resource: 2.8 GB
+  observability:
+    order: 3
+    name: Observability
+    description: Metrics and dashboards
+    services: [token-atlas]
+    resource: 192 MB
+  automations:
+    order: 4
+    name: Automations
+    description: Scheduled and event-driven
+    services: [caddy]
+    resource: 274 MB
+
+modes:
+  sleep:
+    stopped: [local-ai]
+  dashboard:
+    started: [core]
+    stopped: [local-ai]
+  local-ai:
+    started: [local-ai]
+  everything:
+    started: [core, local-ai, observability, automations]

@@ -1,0 +1,18 @@
+---
+- Local AI:
+    - Caddy:
+        href: https://home.internal
+        description: Reverse proxy
+        icon: caddy.svg
+    - Open WebUI:
+        href: https://chat.internal
+        description: AI interface for running conversations and managing models.
+        icon: open-webui.svg
+    - Ollama:
+        href: http://127.0.0.1:11434
+        description: Local LLM runtime
+        icon: ollama.svg
+    - Token Atlas:
+        href: https://atlas.internal
+        description: Usage insights
+        icon: token-atlas.svg

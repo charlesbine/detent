@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Detent">
+  <defs>
+    <mask id="detent-notch">
+      <rect width="64" height="64" fill="white"/>
+      <path d="M64 22 46 32l18 10Z" fill="black"/>
+    </mask>
+  </defs>
+  <path
+    fill="#e8edf7"
+    fill-rule="evenodd"
+    mask="url(#detent-notch)"
+    d="M8 6h21c17 0 29 10.9 29 26S46 58 29 58H8Zm11 11v30h10c10.5 0 18-5.9 18-15s-7.5-15-18-15Z"
+  />
+  <circle cx="53.5" cy="32" r="5" fill="#2f73ff"/>
+</svg>
